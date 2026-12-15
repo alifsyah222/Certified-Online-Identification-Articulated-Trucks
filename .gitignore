@@ -1,0 +1,5 @@
+.simcache/
+__pycache__/
+*.json
+!.zenodo.json
+*.png
