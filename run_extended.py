@@ -10,7 +10,7 @@
     R7  slow drift of the tire stiffness (Section 4.7)
     R8  Tier 2 sensitivity and certified model selection (Table 9, Section 4.8)
 
-Usage: python run_extended.py [R1 R2 ...]   (default: all). Writes results_extended_<R>.json.
+Usage: python run_extended.py [R1 R2 ...]   (default: all). Writes results/results_extended_<R>.json and results/log_run_extended.txt.
 Seeds: 600 to 629 (load switch), 630 to 659 (no switch), 660 to 689 (docking), 700 to 729 (empty-trailer
 validation), 3 and 103 for the single switch records, 400 to 409 and 500 to 509 for robustness, 800 to 809
 for the statistical detector, 1, 101 and 2 for the sensitivity study.
@@ -23,7 +23,9 @@ from run_main import sim, rec, lat_acc, tier2_run, fresh_audit, dt
 
 KS = int(30/dt) - 2          # regressor index of t = 30 s
 OUT = {}
-which = sys.argv[1:] or ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8']
+which = (sys.argv[1:] or ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8']) if __name__ == '__main__' else []   # worker processes (spawn on Windows/macOS) only import the helpers
+if which:
+    A.tee_log('run_extended')
 mmm = lambda a: [float(np.min(a)), float(np.median(a)), float(np.max(a))]
 
 
@@ -237,5 +239,6 @@ if 'R8' in which:
                       fit_arx=A.freerun_arx(t1['Theta_final'], Lv, sc), fit_narx=A.freerun_narx(run['w'][-1], Lv, sc, nrm), lat_acc=lat_acc(Lg))
     print("fast serpentine:", json.dumps(R8['fast'])); OUT['R8'] = R8
 
-json.dump(OUT, open("results_extended_%s.json" % "_".join(which), "w"), indent=1, default=float)
-print("done", which)
+if which:
+    json.dump(OUT, open(A.out("results_extended_%s.json" % "_".join(which)), "w"), indent=1, default=float)
+    print("done", which)

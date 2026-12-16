@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Directional radii with the measured per-step decomposition residual d(k) (pretrained NARX, serpentine)."""
 import numpy as np, json, truck_sim as T, audit_truck as A
+A.tee_log('run_residual')
 dt = 0.02; Tend = 60.0
 Lg = T.simulate('serpentine', Tend, dt, 1, loaded=True); X, Y, Yt, sc = A.regressors(Lg)
 Lp = T.simulate('serpentine', Tend, dt, 2, loaded=True); Xp, Yp, _, _ = A.regressors(Lp)
@@ -23,4 +24,4 @@ tau = a + N//2; Vt = float(om[tau]@np.linalg.solve(P[tau], om[tau])); ev, U = np
 rad = np.sqrt(np.maximum(ev, 0)*Vt); pr = [abs(float(U[:, 0]@om[tau])), float(np.linalg.norm(U[:, :8].T@om[tau]))]
 out['exact_mid'] = dict(V=Vt, radii=[float(rad[0]), float(rad[7])], proj=pr, factor=[float(rad[0]/max(pr[0], 1e-12)), float(rad[7]/pr[1])])
 print("exact V(tau) mid-segment: V=%.3g radii m1/8=%.4f/%.4f proj=%.4f/%.4f factor=%.1f/%.1f" % (Vt, *out['exact_mid']['radii'], *pr, *out['exact_mid']['factor']))
-json.dump(out, open('results_residual.json', 'w'), indent=1)
+json.dump(out, open(A.out('results_residual.json'), 'w'), indent=1)

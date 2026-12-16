@@ -3,4 +3,6 @@ __pycache__/
 *.json
 !.zenodo.json
 *.png
-.venv
+.venv/
+!results/*.json
+!results/*.png

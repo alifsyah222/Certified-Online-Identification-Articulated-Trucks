@@ -256,3 +256,27 @@ def regressors_single(Lg):
     """Single-output (no hitch sensor) yaw model: phi = [delta(k), delta(k-1), r(k-1), r(k-2)]."""
     X, Y, Yt, sc = regressors(Lg)
     return X[:, :4], Y[:, :1], Yt[:, :1], sc
+
+
+# ---------------------------------------------------------------- output folder and log
+import os as _os, sys as _sys
+RESULTS = _os.environ.get("TRUCK_RESULTS", "results")
+
+
+def out(name):
+    """Path of an output file in the results folder (created on first use)."""
+    _os.makedirs(RESULTS, exist_ok=True)
+    return _os.path.join(RESULTS, name)
+
+
+class _Tee:
+    def __init__(self, *streams): self.streams = streams
+    def write(self, s):
+        for st in self.streams: st.write(s); st.flush()
+    def flush(self):
+        for st in self.streams: st.flush()
+
+
+def tee_log(script):
+    """Copy everything printed by the main process to results/log_<script>.txt."""
+    _sys.stdout = _Tee(_sys.__stdout__, open(out("log_%s.txt" % script), "w", encoding="utf-8"))

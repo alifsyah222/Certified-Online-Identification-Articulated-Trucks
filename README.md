@@ -6,7 +6,7 @@ Automation and Intelligence). Every number and figure in the paper is produced b
 
 ## Requirements
 
-Python 3.12 or newer with NumPy, SciPy and Matplotlib:
+Python 3.13 with the exact library versions used for the paper (NumPy 2.5.3, SciPy 1.18.1, Matplotlib 3.11.2). Other platforms or library versions may change the last reported digit; the scripts run on Linux, Windows and macOS.
 
 ```
 pip install -r requirements.txt
@@ -33,8 +33,12 @@ python run_vehicle_ml.py
 python run_residual.py
 ```
 
-Each script prints its results and writes a JSON file; figures are written as PNG. Simulated records are cached in
+Each script prints its results and writes them to the folder `results/` (set `TRUCK_RESULTS` to move it): a JSON file, a copy of the printed output (`log_<script>.txt`) and, for `run_main.py` and `run_vehicle_ml.py`, the figures as PNG. Simulated records are cached in
 `.simcache/` (set `TRUCK_CACHE` to move it); `NPROC` sets the number of worker processes.
+
+## Precomputed results
+
+The folder `results/` holds the output of all four scripts, so every number in the paper can be checked without running the code; `results/README.md` lists the platform on which it was produced.
 
 ## Related work
 

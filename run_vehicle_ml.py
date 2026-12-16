@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Vehicle-dynamics, nonlinear-tier and control experiments E15 to E18 (Table 8, Fig. 6, Sections 4.1, 4.5, 4.8).
-Writes results_vehicle_ml_<E>.json."""
+Writes results/results_vehicle_ml_<E>.json, results/fig_spectrum.png and results/log_run_vehicle_ml.txt."""
 import numpy as np, json, sys
 import truck_sim as T, audit_truck as A
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -12,6 +12,7 @@ def t1_summary(X, Y, Yt, Lv, sc):
     return dict(frac=(t1['innov']/t1['rhs']).tolist(), vbar_rms=t1['vbar_rms'].tolist(), vbar_max=t1['vbar_max'].tolist(), mu=pe['mu_min'],
                 fit=A.freerun_arx(t1['Theta_final'], Lv, sc), fit1s=A.kstep_arx(t1['Theta_final'], Lv, sc)), t1
 which = sys.argv[1:] or ['E15', 'E16', 'E17', 'E18']
+A.tee_log('run_vehicle_ml')
 
 # ================================================================== E15: vehicle dynamics: per-wheel load transfer, relaxation length, ARX order
 if 'E15' in which:
@@ -73,7 +74,7 @@ if 'E16' in which:
     ax.semilogy(range(1, 41), sorted(sp_r['eig_min'], reverse=True), 'o-', ms=3, label='random init, $R=1$')
     ax.semilogy(range(1, 41), sorted(sp_p['eig_min'], reverse=True), 's-', ms=3, label='pretrained, $R=$ noise variance')
     ax.axhline(1e-6, color='k', ls=':', lw=1, label='threshold $10^{-6}$'); ax.set_xlabel('eigenvalue index'); ax.set_ylabel('min over 4-s windows')
-    ax.set_title('Jacobian window-Gram spectrum (serpentine, $t\\geq30$ s)', fontsize=9); ax.legend(fontsize=7); fig.tight_layout(); fig.savefig('fig_spectrum.png', dpi=160)
+    ax.set_title('Jacobian window-Gram spectrum (serpentine, $t\\geq30$ s)', fontsize=9); ax.legend(fontsize=7); fig.tight_layout(); fig.savefig(A.out('fig_spectrum.png'), dpi=160)
     OUT['E16'] = dict(rows=E16, noise_var=noise_var.tolist(), spectrum_random=sp_r['eig_min'], spectrum_pretrained=sp_p['eig_min'])
 
 # ================================================================== E17: control: closed-loop docking gains, reparametrized regressor
@@ -141,5 +142,5 @@ if 'E18' in which:
         print(kind, json.dumps(E18['single_output'][kind]))
     OUT['E18'] = E18
 
-json.dump(OUT, open("results_vehicle_ml_%s.json" % "_".join(which), "w"), indent=1, default=float)
+json.dump(OUT, open(A.out("results_vehicle_ml_%s.json" % "_".join(which)), "w"), indent=1, default=float)
 print("done", which)
