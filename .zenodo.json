@@ -1,12 +1,12 @@
 {
-  "title": "Certified online identification of articulated terminal trucks under load switching: code and dataset",
-  "description": "Python code and simulated dataset that reproduce every number and figure of the paper \"Certified Online Identification of Articulated Terminal Trucks Under Load Switching: A Multi-Output, Drift-Aware Data-Driven Lyapunov Audit for Yard Automation\". The code simulates a nonlinear tractor-semitrailer with commodity sensors, identifies it online by multi-output RLS (Tier 1) and an EKF-trained NARX network (Tier 2), and evaluates the data-driven Lyapunov certificates, the certified change detector and the directional certificate.",
+  "title": "Data-driven Lyapunov identification system for autonomous terminal trucks under load switching: code and dataset",
+  "description": "Python code and simulated dataset that reproduce every number and figure of the paper \"Data-Driven Lyapunov Identification System for Autonomous Terminal Trucks Under Load Switching\". The code simulates a nonlinear tractor-semitrailer with commodity sensors, identifies it online by multi-output RLS (Tier 1) and an EKF-trained NARX network (Tier 2), and evaluates the data-driven Lyapunov certificates, the certified change detector and the directional certificate.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
     {"name": "Nasution, Muhammad Alifsyah Putra", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung", "orcid": "0009-0009-0851-7251"},
-    {"name": "Hidayat, Egi Muhammad Idris", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
     {"name": "Mahayana, Dimitri", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
+    {"name": "Hidayat, Egi Muhammad Idris", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
     {"name": "Bayuwindra, Anggera", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
     {"name": "Harsoyo, Agung", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
     {"name": "Sihar, Indra", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},

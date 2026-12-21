@@ -1,7 +1,7 @@
-# Certified online identification of articulated terminal trucks under load switching
+# Data-driven Lyapunov identification system for autonomous terminal trucks under load switching
 
-Code and simulated dataset for the paper *Certified Online Identification of Articulated Terminal Trucks Under Load
-Switching: A Multi-Output, Drift-Aware Data-Driven Lyapunov Audit for Yard Automation* (submitted to the Journal of
+Code and simulated dataset for the paper *Data-Driven Lyapunov Identification System for Autonomous Terminal Trucks Under Load
+Switching* (submitted to the Journal of
 Automation and Intelligence). Every number and figure in the paper is produced by the scripts below.
 
 ## Requirements
