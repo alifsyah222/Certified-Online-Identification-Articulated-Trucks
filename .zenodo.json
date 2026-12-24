@@ -5,14 +5,10 @@
   "license": "MIT",
   "creators": [
     {"name": "Nasution, Muhammad Alifsyah Putra", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung", "orcid": "0009-0009-0851-7251"},
+    {"name": "Rohman, Arief Syaichu", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
     {"name": "Mahayana, Dimitri", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
     {"name": "Hidayat, Egi Muhammad Idris", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
-    {"name": "Bayuwindra, Anggera", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
-    {"name": "Harsoyo, Agung", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
-    {"name": "Sihar, Indra", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
-    {"name": "Rusmin, Pranoto Hidaya", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
-    {"name": "Rohman, Arief Syaichu", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"},
-    {"name": "Darmakusuma, Reza", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"}
+    {"name": "Bayuwindra, Anggera", "affiliation": "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung"}
   ],
   "keywords": ["system identification", "autonomous trucks", "Lyapunov certificate", "recursive least squares", "extended Kalman filter", "change detection", "tractor-semitrailer"],
   "related_identifiers": [
